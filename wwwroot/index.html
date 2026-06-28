@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You shipped on Clue2App!</title>
+  <style>
+    :root {
+      --orange-1: #EA580C;
+      --orange-2: #F97316;
+      --orange-3: #FB923C;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --ink-mute: #64748b;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --bg-soft: #fff7ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter",
+        Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #ffedd5 0%, transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, #ffe4d3 0%, transparent 55%),
+        linear-gradient(180deg, #fffaf5 0%, #ffffff 60%, #fff7ef 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 24px 32px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 48px 16px 24px;
+    }
+
+    .rocket {
+      font-size: 88px;
+      line-height: 1;
+      display: inline-block;
+      filter: drop-shadow(0 10px 20px rgba(234, 88, 12, 0.25));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 24px 0 12px;
+      background: linear-gradient(90deg, var(--orange-1), var(--orange-2), var(--orange-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--ink-soft);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 8px 16px;
+      background: var(--bg-soft);
+      border: 1px solid #fed7aa;
+      color: var(--orange-1);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .stack-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, var(--orange-1), var(--orange-3));
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+    }
+
+    /* Section */
+    .section {
+      margin-top: 64px;
+    }
+
+    .section h2 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-mute);
+      margin: 0 0 20px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding-top: 32px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 8px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 16px 36px rgba(234, 88, 12, 0.12);
+      border-color: #fed7aa;
+    }
+
+    .card .step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange-1), var(--orange-3));
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.25);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .card code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--bg-soft);
+      color: var(--orange-1);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #fed7aa;
+    }
+
+    .card a {
+      color: var(--orange-1);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .card a:hover { text-decoration: underline; }
+
+    .card a .arrow {
+      transition: transform 0.18s ease;
+    }
+
+    .card a:hover .arrow { transform: translateX(3px); }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--ink-mute);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--orange-1);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="rocket" role="img" aria-label="rocket">&#128640;</div>
+      <h1>You shipped on Clue2App!</h1>
+      <p>Your ASP.NET Core 9 / C# app is live and serving at this URL.</p>
+      <div class="stack-pill">
+        <span class="dot"></span>
+        ASP.NET Core 9 &middot; C#
+      </div>
+    </header>
+
+    <!-- What just happened -->
+    <section class="section">
+      <h2>What just happened</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="step">1</div>
+          <h3>Code pushed to git</h3>
+          <p><code>clue2solve/DemoNetCore</code></p>
+        </div>
+        <div class="card">
+          <div class="step">2</div>
+          <h3>Built by Clue2App</h3>
+          <p>Buildpacks auto-detected your stack &mdash; no Dockerfile needed.</p>
+        </div>
+        <div class="card">
+          <div class="step">3</div>
+          <h3>Deployed live</h3>
+          <p>Knative serves your app and auto-scales it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's next -->
+    <section class="section">
+      <h2>What's next</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="step">&#9998;</div>
+          <h3>Edit this page</h3>
+          <p>Open <code>Controllers</code> or <code>wwwroot/index.html</code> to make this yours.</p>
+        </div>
+        <div class="card">
+          <div class="step">&#127760;</div>
+          <h3>Add a custom domain</h3>
+          <p>Map your own domain to this app from the console.</p>
+          <a href="https://console.clue2.app" target="_blank" rel="noopener">
+            Open console <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+        <div class="card">
+          <div class="step">&#128202;</div>
+          <h3>View build logs &amp; metrics</h3>
+          <p>Inspect builds, runtime logs, and live metrics.</p>
+          <a href="https://console.clue2.app" target="_blank" rel="noopener">
+            Open console <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Clue2App &mdash; push code, get apps &middot;
+      <a href="https://clue2app.ai" target="_blank" rel="noopener">clue2app.ai</a>
+    </footer>
+  </div>
+</body>
+</html>

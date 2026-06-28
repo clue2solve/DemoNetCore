@@ -16,6 +16,10 @@ if (app.Environment.IsDevelopment())
 
 //app.UseHttpsRedirection();
 
+// Serve wwwroot/index.html at "/" while leaving /api/* routes intact.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseAuthorization();
 
 app.MapControllers();
